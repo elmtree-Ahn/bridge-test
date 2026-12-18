@@ -241,8 +241,8 @@ footer span{white-space:nowrap}
         <g class="draw" id="tDraw"></g>
         <g id="tHot"></g>
       </svg>
-      <div class="chain" id="chain" aria-label="힘이 이어지는 차례"><span>손</span><i>→</i><span>손 주사기</span><i>→</i><span>튜브 속 물</span><i>→</i><span>받침 주사기</span><i>→</i><span>상판</span></div>
-      <p class="cmp" id="tChain" hidden>그래서 손 → 손 주사기 → 튜브 속 물 → 받침 주사기 → 상판 차례로 힘이 이어져 다리가 열림</p>
+      <div class="chain" id="chain" aria-label="힘이 이어지는 차례"><span>손</span><i>→</i><span>손 주사기</span><i>→</i><span>물</span><i>→</i><span>받침 주사기</span><i>→</i><span>상판</span></div>
+      <p class="cmp" id="tChain" hidden>그래서 짐을 실어도 손 → 손 주사기 → 물 → 받침 주사기 → 상판 차례로 힘이 이어져 다리가 열림</p>
     </div>
     <p class="say" id="tSay" aria-live="polite"></p>
     <div class="row"><button class="bbtn" id="tPlay">힘이 이어지는 차례 보기</button></div>
@@ -379,9 +379,9 @@ function bridge(o){
   if(o.arrow&&v>V0-.05) h+=line([446,ty-38],[446,ty-24],'var(--warm-d)',4)+arrowHead([446,ty-14],[0,1],'var(--warm-d)');
   // 회전축
   h+=`<circle cx="${PIV[0]}" cy="${PIV[1]}" r="7" fill="#c3ccd6" stroke="#4d5966" stroke-width="2.5"/><path d="M${PIV[0]-3} ${PIV[1]}h6M${PIV[0]} ${PIV[1]-3}v6" stroke="#4d5966" stroke-width="2"/>`;
-  if(pk==='pivot'){   // 상판 끝이 회전축을 중심으로 60° 도는 길
+  if(pk==='pivot'){   // 받침 주사기가 미는 곳(회전축에서 약 6cm)과 상판 끝이 60° 도는 길 : 가까이를 조금 밀면 끝이 크게 움직임
     const arc=r=>`<path d="M${deg2(0,r)}A${r} ${r} 0 0 0 ${deg2(OPEN,r)}" fill="none" stroke="var(--warm-d)" stroke-width="3" stroke-dasharray="7 6"/>`;
-    h+=`<circle cx="${PIV[0]}" cy="${PIV[1]}" r="15" fill="var(--warm)" fill-opacity=".35" stroke="var(--warm-d)" stroke-width="3"/>`+arc(275);
+    h+=`<circle cx="${PIV[0]}" cy="${PIV[1]}" r="15" fill="var(--warm)" fill-opacity=".35" stroke="var(--warm-d)" stroke-width="3"/>`+arc(60)+arc(275);
   }
   // 이름표
   if(lab){
@@ -468,7 +468,7 @@ set2();
 /* ---------- ③ 세 원리 찾기 (교재 7쪽 INSIGHT 2) ---------- */
 const P3={
   truss:['1주 트러스','삼각형은 세 변의 길이가 정해지면 모양이 하나로 정해져서, 힘을 받아도 찌그러지지 않음'],
-  pivot:['2주 회전축','상판은 회전축을 중심으로 돌고, 회전축에서 먼 곳을 밀수록 작은 힘으로 돌릴 수 있음'],
+  pivot:['2주 회전축','먼 곳을 밀수록 힘이 덜 들고, 가까이를 밀면 힘은 더 들지만 상판 끝이 크게 움직임'],
   hyd:['3주 유압 장치','물은 눌러도 부피가 거의 줄지 않아서, 한쪽에서 민 힘이 관을 따라 반대쪽으로 전해짐']};
 const CK=['hand','hsyr','tube','ssyr','leaf'];
 let sel3='', v3=V0, lit3=0, flow3=null, stop3=()=>{};
