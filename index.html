@@ -387,7 +387,7 @@ function bridge(o){
   if(lab){
     h+=`<text class="lab" x="426" y="449" text-anchor="end">손 주사기</text>`;
     if(lab!=='coin') h+=`<text class="lab" x="246" y="336">받침 주사기</text>`;
-    if(lab==='angle') h+=`<text class="lab" x="8" y="340">회전축(볼트)</text>`+line([40,326],[106,296],'var(--navy)',2);
+    if(lab==='angle') h+=`<text class="lab" x="8" y="352">회전축(볼트)</text>`+line([44,336],[106,296],'var(--navy)',2);
     if(lab==='coin') h+=`<text class="lab" x="372" y="378" text-anchor="end">교각</text>`;
   }
   return h;
@@ -405,7 +405,7 @@ function protractor(th){
   if(th>.3) h+=`<path d="M${PIV}L${deg2(0,PR-34)}A${PR-34} ${PR-34} 0 0 0 ${deg2(th,PR-34)}Z" fill="var(--warm)" fill-opacity=".38"/>`;
   return h+line(PIV,deg2(th,PR+16),'var(--warm-d)',3)+`<circle cx="${deg2(th,PR)[0]}" cy="${deg2(th,PR)[1]}" r="5" fill="var(--warm-d)"/>`
     +`<circle cx="${PIV[0]}" cy="${PIV[1]}" r="3" fill="#4d5966"/>`
-    +`<text class="lab" x="40" y="${PIV[1]-PR-10}" text-anchor="middle">각도기</text>`;
+    +`<text class="lab" x="8" y="${PIV[1]+24}">각도기</text>`;
 }
 let v1=V0;
 const CMP={0:'<b>0°</b> : 닫힌 상판은 바닥판과 0°예요.',45:'<b>45°</b> : 똑바로 선 90°의 절반이에요. 내 다리는 이보다 조금 더 열려요.',90:'<b>90°</b> : 상판이 똑바로 선 모양이에요. 내 다리는 여기까지 열지 않아요.'};
@@ -442,7 +442,7 @@ let n2=0, up2=0, stop2=()=>{};
 function draw2(){
   const v=V0-(V0-V1)*up2;
   let h=bridge({v,coins:n2,lab:'coin'});
-  if(up2>.99) h+=line([372,300],[424,300],'var(--warm-d)',2,'stroke-dasharray="4 4"')+line([414,300],[414,294],'var(--warm-d)',3)+arrowHead([414,288],[0,-1],'var(--warm-d)',8)
+  if(up2>.99) h+=line([394,300],[426,300],'var(--warm-d)',2,'stroke-dasharray="4 4"')+line([414,300],[414,294],'var(--warm-d)',3)+arrowHead([414,288],[0,-1],'var(--warm-d)',8)
     +`<text class="lab w" x="414" y="280" text-anchor="middle">1cm</text>`;
   $('#cDraw').innerHTML=h;
 }
